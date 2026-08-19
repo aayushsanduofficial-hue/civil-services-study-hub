@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civil Services Study Hub</title>
+<style>
+:root{
+  --bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#6b7280;--line:#e5e7eb;
+  --accent:#4f46e5;--accent2:#7c3aed;--good:#16a34a;--warn:#d97706;--danger:#dc2626;
+  --shadow:0 10px 30px rgba(20,30,55,.07);--radius:18px;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit} button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#111827;color:white;padding:22px 16px;position:fixed;inset:0 auto 0 0;z-index:10}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:18px;margin:5px 8px 28px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:grid;place-items:center;font-size:20px}
+.nav{display:grid;gap:6px}.nav button{background:transparent;color:#cbd5e1;text-align:left;padding:12px 13px;border-radius:11px;font-weight:600}
+.nav button:hover,.nav button.active{background:#1f2937;color:white}.side-note{position:absolute;bottom:18px;left:18px;right:18px;padding:14px;border:1px solid #374151;border-radius:14px;color:#cbd5e1;font-size:12px;line-height:1.5}
+.main{margin-left:250px;width:calc(100% - 250px);padding:28px;max-width:1500px}.topbar{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+h1{font-size:28px;margin:0 0 5px}.subtitle{color:var(--muted);font-size:14px}.date{color:var(--muted);font-size:13px}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat h3{font-size:28px;margin:8px 0 2px}.stat p{margin:0;color:var(--muted);font-size:13px}.icon{width:42px;height:42px;border-radius:12px;background:#eef2ff;color:var(--accent);display:grid;place-items:center;font-size:20px}
+.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h2{font-size:17px;margin:0}.btn{padding:10px 14px;border-radius:10px;font-weight:700;background:#eef2ff;color:var(--accent)}.btn.primary{background:var(--accent);color:white}.btn.danger{background:#fee2e2;color:var(--danger)}.btn.small{padding:7px 10px;font-size:12px}
+.progressbar{height:9px;background:#edf0f5;border-radius:99px;overflow:hidden}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.check{width:20px;height:20px;border:2px solid #cbd5e1;border-radius:6px;background:white;flex:none}.task.done .check{background:var(--good);border-color:var(--good);position:relative}.task.done .check:after{content:"✓";color:white;position:absolute;font-size:13px;left:2px;top:-1px}.task.done .task-text{text-decoration:line-through;color:#9ca3af}.task-text{flex:1;font-weight:600}.tag{font-size:11px;padding:4px 7px;border-radius:7px;background:#f3f4f6;color:#6b7280}
+.subject{padding:14px 0;border-bottom:1px solid var(--line)}.subject:last-child{border-bottom:0}.subject-head{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700}.muted{color:var(--muted)}
+.file-list{display:grid;gap:10px}.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}.file-icon{width:38px;height:38px;border-radius:10px;background:#f3f4f6;display:grid;place-items:center}.file-info{flex:1;min-width:0}.file-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-meta{font-size:12px;color:var(--muted);margin-top:3px}.actions{display:flex;gap:6px}
+.folder-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.folder{min-height:120px}.folder h3{margin:10px 0 4px;font-size:15px}.folder p{margin:0;color:var(--muted);font-size:12px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #eef2ff}
+.form{display:grid;gap:12px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;place-items:center;z-index:30;padding:20px}.modal.open{display:grid}.modal-box{background:white;width:min(560px,100%);border-radius:18px;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.2)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{margin:0;font-size:18px}
+.empty{text-align:center;padding:35px;color:var(--muted)}.filter{display:flex;gap:10px;margin-bottom:14px}.filter>*{max-width:260px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#fafafa;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:75px}.day b{font-size:12px}.day.today{border:2px solid var(--accent)}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block;margin-right:4px}
+@media(max-width:950px){.sidebar{width:72px;padding:18px 10px}.brand span,.nav button span,.side-note{display:none}.nav button{text-align:center}.main{margin-left:72px;width:calc(100% - 72px);padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.main{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">📚</div><span>Study Hub</span></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">🏠 <span>Dashboard</span></button>
+    <button data-page="planner">🎯 <span>Daily Planner</span></button>
+    <button data-page="subjects">📊 <span>Subjects</span></button>
+    <button data-page="files">📁 <span>Study Files</span></button>
+    <button data-page="folders">🗂️ <span>Folders</span></button>
+    <button data-page="calendar">🗓️ <span>Calendar</span></button>
+    <button data-page="stopwatch">⏱️ <span>Study Stopwatch</span></button>
+  </nav>
+  <div class="side-note">Built for long-term civil services preparation. Your data stays in this browser using local storage + IndexedDB.</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div><h1 id="pageTitle">Good morning, Aayush 👋</h1><div class="subtitle">Plan the day. Do the work. Track the progress.</div></div>
+  <div class="date" id="todayLabel"></div>
+</header>
+
+<section id="dashboard" class="page active">
+  <div class="grid stats">
+    <div class="card stat"><div><p>Today's completion</p><h3 id="todayPct">0%</h3><p id="todayTaskCount">0 of 0 tasks</p></div><div class="icon">🎯</div></div>
+    <div class="card stat"><div><p>Study streak</p><h3 id="streak">0</h3><p>days</p></div><div class="icon">🔥</div></div>
+    <div class="card stat"><div><p>Files organized</p><h3 id="fileCount">0</h3><p>documents</p></div><div class="icon">📚</div></div>
+    <div class="card stat"><div><p>Overall progress</p><h3 id="overallPct">0%</h3><p>across subjects</p></div><div class="icon">📈</div></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="section-title"><h2>Today's Targets</h2><button class="btn primary small" onclick="openTaskModal()">+ Add task</button></div>
+      <div id="dashboardTasks"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h2>Subject Progress</h2><button class="btn small" onclick="showPage('subjects')">View all</button></div>
+      <div id="subjectPreview"></div>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:18px">
+    <div class="card">
+      <div class="section-title"><h2>Recently Added Files</h2><button class="btn small" onclick="showPage('files')">Open files</button></div>
+      <div id="recentFiles"></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h2>Quick Capture</h2></div>
+      <div class="form">
+        <input id="quickNote" placeholder="Write a quick thought, topic, or reminder…">
+        <button class="btn primary" onclick="saveQuickNote()">Save note</button>
+        <div id="quickNotes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planner" class="page">
+  <div class="card">
+    <div class="section-title"><h2>Daily Planner</h2><button class="btn primary" onclick="openTaskModal()">+ Add target</button></div>
+    <div class="filter"><input id="taskSearch" placeholder="Search tasks…" oninput="renderTasks()"><select id="taskFilter" onchange="renderTasks()"><option value="all">All</option><option value="pending">Pending</option><option value="done">Completed</option></select></div>
+    <div id="allTasks"></div>
+  </div>
+</section>
+
+<section id="subjects" class="page">
+  <div class="card">
+    <div class="section-title"><h2>Subject Tracker</h2><button class="btn primary" onclick="openSubjectModal()">+ Add subject</button></div>
+    <div id="subjectsList"></div>
+  </div>
+</section>
+
+<section id="files" class="page">
+  <div class="card">
+    <div class="section-title"><h2>Study Files</h2><button class="btn primary" onclick="document.getElementById('fileInput').click()">+ Upload files</button></div>
+    <input type="file" id="fileInput" multiple hidden onchange="handleFiles(this.files)">
+    <div class="filter"><input id="fileSearch" placeholder="Search documents…" oninput="renderFiles()"><select id="fileFolder" onchange="renderFiles()"><option value="all">All folders</option></select></div>
+    <div id="fileList" class="file-list"></div>
+  </div>
+</section>
+
+<section id="folders" class="page">
+  <div class="card">
+    <div class="section-title"><h2>Study Folders</h2><button class="btn primary" onclick="openFolderModal()">+ New folder</button></div>
+    <div id="folderGrid" class="grid folder-grid"></div>
+  </div>
+</section>
+
+<section id="calendar" class="page">
+  <div class="card">
+    <div class="section-title"><h2>Study Calendar</h2><button class="btn small" onclick="goToday()">Today</button></div>
+    <div id="calendarGrid" class="calendar"></div>
+  </div>
+</section>
+
+<section id="stopwatch" class="page">
+  <div class="grid two">
+    <div class="card" style="text-align:center">
+      <div class="section-title"><h2>Study Stopwatch</h2><span class="tag">Today</span></div>
+      <div id="stopwatchDisplay" style="font-size:64px;font-weight:800;letter-spacing:2px;margin:28px 0 22px;font-variant-numeric:tabular-nums">00:00:00</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" id="swStart" onclick="startStopwatch()">▶ Start</button>
+        <button class="btn" onclick="pauseStopwatch()">⏸ Pause</button>
+        <button class="btn" onclick="resetStopwatch()">↺ Reset</button>
+      </div>
+      <div style="margin-top:22px;color:var(--muted);font-size:13px">
+        Start it when you begin studying. Your completed study time is saved automatically.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><h2>Today's Study Time</h2></div>
+      <div style="display:flex;align-items:end;gap:10px;margin-bottom:16px">
+        <div id="studyHours" style="font-size:38px;font-weight:800">0h 0m</div>
+        <div class="muted" style="padding-bottom:6px">focused study</div>
+      </div>
+      <div class="progressbar"><span id="studyGoalBar" style="width:0%"></span></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted)">
+        <span>Daily goal</span><span id="studyGoalText">0 / 7 hours</span>
+      </div>
+      <div style="margin-top:22px">
+        <label class="muted" style="font-size:12px">Daily study goal (hours)</label>
+        <div style="display:flex;gap:8px;margin-top:7px">
+          <input id="studyGoal" type="number" min="1" max="24" step="0.5" value="7">
+          <button class="btn" onclick="saveStudyGoal()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="section-title"><h2>Study Sessions</h2><span class="muted">Recorded when you pause or reset</span></div>
+    <div id="studySessions"></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box"><div class="modal-head"><h2 id="modalTitle"></h2><button class="btn small" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
+</div>
+
+<script>
+const KEY='cseStudyHub_v1';
+const defaultData={
+ tasks:[], subjects:[
+  {id:crypto.randomUUID(),name:'Polity',progress:0},
+  {id:crypto.randomUUID(),name:'History',progress:0},
+  {id:crypto.randomUUID(),name:'Geography',progress:0},
+  {id:crypto.randomUUID(),name:'Economy',progress:0},
+  {id:crypto.randomUUID(),name:'Environment',progress:0},
+  {id:crypto.randomUUID(),name:'Science & Technology',progress:0}
+ ],
+ folders:[
+  {id:crypto.randomUUID(),name:'Polity',desc:'Constitution, governance, Supreme Court'},
+  {id:crypto.randomUUID(),name:'History',desc:'Ancient, Medieval, Modern + culture'},
+  {id:crypto.randomUUID(),name:'Geography',desc:'Physical, Indian, World + maps'},
+  {id:crypto.randomUUID(),name:'Economy',desc:'Macro, banking, budget, current affairs'},
+  {id:crypto.randomUUID(),name:'Environment',desc:'Ecology, climate, conventions'},
+  {id:crypto.randomUUID(),name:'Science & Tech',desc:'Basic science + current developments'},
+  {id:crypto.randomUUID(),name:'Current Affairs',desc:'Newspapers, monthly compilations'},
+  {id:crypto.randomUUID(),name:'Rajasthan / State',desc:'RAS-specific notes and PYQs'},
+  {id:crypto.randomUUID(),name:'CSAT',desc:'Quant, reasoning, comprehension'},
+  {id:crypto.randomUUID(),name:'PYQs',desc:'Previous year question papers'},
+  {id:crypto.randomUUID(),name:'Tests & Mocks',desc:'Mock papers, scores, analysis'}
+ ],
+ notes:[]
+};
+let data=load();
+let db;
+function load(){try{return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return defaultData}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmtDate(d){return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+ const names={dashboard:'Dashboard',planner:'Daily Planner',subjects:'Subject Progress',files:'Study Files',folders:'Study Folders',calendar:'Study Calendar',stopwatch:'Study Stopwatch'};
+ document.getElementById('pageTitle').textContent=id==='dashboard'?'Good morning, Aayush 👋':names[id];
+ renderAll();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+
+function openTaskModal(){
+ openModal('Add daily target',`<div class="form">
+ <input id="taskTitle" placeholder="e.g. Finish Governor chapter + 30 PYQs">
+ <div class="form-row"><select id="taskSubject"><option value="">General</option>${data.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select><input id="taskDate" type="date" value="${today()}"></div>
+ <select id="taskPriority"><option>High priority</option><option>Medium priority</option><option>Low priority</option></select>
+ <button class="btn primary" onclick="addTask()">Add target</button></div>`)
+}
+function addTask(){
+ const title=document.getElementById('taskTitle').value.trim(); if(!title)return;
+ data.tasks.push({id:crypto.randomUUID(),title,subject:document.getElementById('taskSubject').value,date:document.getElementById('taskDate').value,priority:document.getElementById('taskPriority').value,done:false,createdAt:Date.now()});
+ save();closeModal();
+}
+function toggleTask(id){const t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+function taskHtml(t){
+ return `<div class="task ${t.done?'done':''}">
+ <button class="check" onclick="toggleTask('${t.id}')"></button><div class="task-text">${esc(t.title)}<div class="muted" style="font-size:11px;margin-top:3px">${esc(t.subject||'General')} · ${fmtDate(t.date)}</div></div>
+ <span class="tag">${esc(t.priority.replace(' priority',''))}</span><button class="btn danger small" onclick="deleteTask('${t.id}')">Delete</button></div>`
+}
+function renderTasks(){
+ const q=(document.getElementById('taskSearch')?.value||'').toLowerCase(), f=document.getElementById('taskFilter')?.value||'all';
+ let arr=data.tasks.filter(t=>(t.title+t.subject).toLowerCase().includes(q)&& (f==='all'||(f==='done'?t.done:!t.done)));
+ arr.sort((a,b)=>a.date.localeCompare(b.date)||Number(a.done)-Number(b.done));
+ document.getElementById('allTasks').innerHTML=arr.length?arr.map(taskHtml).join(''):`<div class="empty">No tasks found. Add your first target.</div>`;
+ const td=data.tasks.filter(t=>t.date===today());
+ document.getElementById('dashboardTasks').innerHTML=td.length?td.map(taskHtml).join(''):`<div class="empty">No targets for today. Set your target and start working.</div>`;
+ const done=td.filter(t=>t.done).length,pct=td.length?Math.round(done/td.length*100):0;
+ document.getElementById('todayPct').textContent=pct+'%';document.getElementById('todayTaskCount').textContent=`${done} of ${td.length} tasks`;
+}
+function openSubjectModal(){
+ openModal('Add subject',`<div class="form"><input id="subjectName" placeholder="e.g. Ethics"><button class="btn primary" onclick="addSubject()">Add subject</button></div>`)
+}
+function addSubject(){const n=document.getElementById('subjectName').value.trim();if(!n)return;data.subjects.push({id:crypto.randomUUID(),name:n,progress:0});save();closeModal()}
+function updateProgress(id,val){const s=data.subjects.find(x=>x.id===id);if(s)s.progress=Number(val);save()}
+function deleteSubject(id){data.subjects=data.subjects.filter(x=>x.id!==id);save()}
+function renderSubjects(){
+ document.getElementById('subjectsList').innerHTML=data.subjects.map(s=>`<div class="subject">
+ <div class="subject-head"><span>${esc(s.name)}</span><span>${s.progress}% <button class="btn danger small" onclick="deleteSubject('${s.id}')">×</button></span></div>
+ <div class="progressbar"><span style="width:${s.progress}%"></span></div>
+ <input style="margin-top:10px" type="range" min="0" max="100" value="${s.progress}" oninput="updateProgress('${s.id}',this.value)">
+ </div>`).join('');
+ const top=[...data.subjects].sort((a,b)=>b.progress-a.progress).slice(0,5);
+ document.getElementById('subjectPreview').innerHTML=top.map(s=>`<div class="subject"><div class="subject-head"><span>${esc(s.name)}</span><span>${s.progress}%</span></div><div class="progressbar"><span style="width:${s.progress}%"></span></div></div>`).join('');
+ const avg=data.subjects.length?Math.round(data.subjects.reduce((a,s)=>a+s.progress,0)/data.subjects.length):0;document.getElementById('overallPct').textContent=avg+'%';
+}
+function openFolderModal(){
+ openModal('Create folder',`<div class="form"><input id="folderName" placeholder="Folder name"><textarea id="folderDesc" rows="3" placeholder="What will you keep here?"></textarea><button class="btn primary" onclick="addFolder()">Create folder</button></div>`)
+}
+function addFolder(){const n=document.getElementById('folderName').value.trim();if(!n)return;data.folders.push({id:crypto.randomUUID(),name:n,desc:document.getElementById('folderDesc').value.trim()});save();closeModal()}
+function deleteFolder(id){if(confirm('Delete this folder? Files will remain in the database.')){data.folders=data.folders.filter(f=>f.id!==id);save()}}
+function renderFolders(){
+ document.getElementById('folderGrid').innerHTML=data.folders.map(f=>`<div class="card folder"><div style="font-size:28px">📁</div><h3>${esc(f.name)}</h3><p>${esc(f.desc||'Custom study folder')}</p><div style="margin-top:10px"><button class="btn danger small" onclick="deleteFolder('${f.id}')">Delete</button></div></div>`).join('');
+ const sel=document.getElementById('fileFolder'); if(sel)sel.innerHTML='<option value="all">All folders</option>'+data.folders.map(f=>`<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('');
+}
+async function initDB(){
+ db=await new Promise((resolve,reject)=>{const r=indexedDB.open('CSEStudyHubFiles',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+ renderFiles();
+}
+function handleFiles(list){
+ const folder=data.folders[0]?.name||'Unsorted';
+ [...list].forEach(file=>{
+  const tx=db.transaction('files','readwrite');tx.objectStore('files').put({id:crypto.randomUUID(),name:file.name,size:file.size,type:file.type,lastModified:file.lastModified,folder,blob:file});tx.oncomplete=()=>renderAll();
+ });
+}
+function getFiles(){return new Promise(res=>{const r=db.transaction('files').objectStore('files').getAll();r.onsuccess=()=>res(r.result||[])})}
+async function renderFiles(){
+ if(!db)return;const files=await getFiles();const q=(document.getElementById('fileSearch')?.value||'').toLowerCase(),f=document.getElementById('fileFolder')?.value||'all';
+ const arr=files.filter(x=>x.name.toLowerCase().includes(q)&&(f==='all'||x.folder===f)).sort((a,b)=>b.lastModified-a.lastModified);
+ document.getElementById('fileCount').textContent=files.length;
+ document.getElementById('recentFiles').innerHTML=files.slice().sort((a,b)=>b.lastModified-a.lastModified).slice(0,4).map(fileHtml).join('')||'<div class="empty">Upload notes, newspapers, PDFs and other study material.</div>';
+ document.getElementById('fileList').innerHTML=arr.length?arr.map(fileHtml).join(''):`<div class="empty">No documents found.</div>`;
+}
+function fileHtml(f){return `<div class="file"><div class="file-icon">📄</div><div class="file-info"><div class="file-name">${esc(f.name)}</div><div class="file-meta">${esc(f.folder)} · ${formatBytes(f.size)}</div></div><div class="actions"><button class="btn small" onclick="downloadFile('${f.id}')">Open</button><button class="btn danger small" onclick="deleteFile('${f.id}')">Delete</button></div></div>`}
+function formatBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB'}
+async function downloadFile(id){const files=await getFiles(),f=files.find(x=>x.id===id);if(!f)return;const url=URL.createObjectURL(f.blob);const a=document.createElement('a');a.href=url;a.download=f.name;a.target='_blank';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function deleteFile(id){const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=()=>renderAll()}
+function saveQuickNote(){const v=document.getElementById('quickNote').value.trim();if(!v)return;data.notes.unshift({id:crypto.randomUUID(),text:v,date:new Date().toISOString()});data.notes=data.notes.slice(0,10);save();document.getElementById('quickNote').value=''}
+function renderNotes(){document.getElementById('quickNotes').innerHTML=data.notes.map(n=>`<div style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">${esc(n.text)}<div class="muted" style="font-size:10px;margin-top:3px">${new Date(n.date).toLocaleString('en-IN')}</div></div>`).join('')||'<div class="muted" style="font-size:12px">Your quick notes will appear here.</div>'}
+function renderCalendar(){
+ const d=new Date(), y=d.getFullYear(),m=d.getMonth(), first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),start=first.getDay();
+ const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let out=names.map(n=>`<div class="day" style="min-height:auto;background:#f3f4f6"><b>${n}</b></div>`).join('');
+ for(let i=0;i<start;i++)out+='<div class="day"></div>';
+ for(let day=1;day<=days;day++){const date=`${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,ts=data.tasks.filter(t=>t.date===date),done=ts.filter(t=>t.done).length;out+=`<div class="day ${date===today()?'today':''}"><b>${day}</b><div style="margin-top:8px;font-size:11px">${ts.length?`<span class="dot"></span>${done}/${ts.length} done`:''}</div></div>`}
+ document.getElementById('calendarGrid').innerHTML=out;
+}
+function goToday(){renderCalendar()}
+
+// ---------------- Stopwatch ----------------
+let swInterval = null;
+let swElapsed = 0;
+let swRunning = false;
+let swLastTick = null;
+
+function swKey(){
+  return 'cseStudyStopwatch_' + today();
+}
+function loadSw(){
+  try{
+    const x = JSON.parse(localStorage.getItem(swKey()) || '{}');
+    return {elapsed:x.elapsed||0, sessions:x.sessions||[], running:false};
+  }catch(e){ return {elapsed:0,sessions:[],running:false}; }
+}
+let sw = loadSw();
+
+function persistSw(){
+  localStorage.setItem(swKey(), JSON.stringify({elapsed:sw.elapsed,sessions:sw.sessions}));
+}
+function formatTime(sec){
+  sec=Math.max(0,Math.floor(sec));
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  return [h,m,s].map((x,i)=>i===0?String(x).padStart(2,'0'):String(x).padStart(2,'0')).join(':');
+}
+function formatStudy(sec){
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60);
+  return `${h}h ${m}m`;
+}
+function startStopwatch(){
+  if(swRunning)return;
+  swRunning=true; swLastTick=Date.now();
+  swInterval=setInterval(()=>{
+    const now=Date.now();
+    sw.elapsed += (now-swLastTick)/1000;
+    swLastTick=now;
+    updateStopwatchUI();
+    if(Math.floor(sw.elapsed)%10===0) persistSw();
+  },250);
+  updateStopwatchUI();
+}
+function pauseStopwatch(){
+  if(!swRunning)return;
+  clearInterval(swInterval); swInterval=null;
+  const duration=Math.floor(sw.elapsed);
+  swRunning=false;
+  if(duration>0){
+    sw.sessions.push({id:crypto.randomUUID(),duration,date:new Date().toISOString()});
+  }
+  persistSw(); updateStopwatchUI(); renderStopwatch();
+}
+function resetStopwatch(){
+  if(swRunning){pauseStopwatch();}
+  sw.elapsed=0; persistSw(); updateStopwatchUI(); renderStopwatch();
+}
+function updateStopwatchUI(){
+  const el=document.getElementById('stopwatchDisplay');
+  if(el)el.textContent=formatTime(sw.elapsed);
+  const btn=document.getElementById('swStart');
+  if(btn)btn.textContent=swRunning?'⏱ Running':'▶ Start';
+}
+function saveStudyGoal(){
+  const v=Math.max(1,Math.min(24,Number(document.getElementById('studyGoal').value)||7));
+  localStorage.setItem('cseStudyGoal',v);
+  renderStopwatch();
+}
+function renderStopwatch(){
+  const total=sw.sessions.reduce((a,x)=>a+x.duration,0);
+  // Include current active session in the live total.
+  const liveTotal=total + (swRunning ? Math.floor(sw.elapsed) : 0);
+  const goal=Number(localStorage.getItem('cseStudyGoal')||7);
+  const hours=document.getElementById('studyHours');
+  if(hours)hours.textContent=formatStudy(liveTotal);
+  const bar=document.getElementById('studyGoalBar');
+  if(bar)bar.style.width=Math.min(100,(liveTotal/(goal*3600))*100)+'%';
+  const txt=document.getElementById('studyGoalText');
+  if(txt)txt.textContent=`${formatStudy(liveTotal)} / ${goal} hours`;
+  const inp=document.getElementById('studyGoal');
+  if(inp)inp.value=goal;
+  const list=document.getElementById('studySessions');
+  if(list){
+    const sessions=[...sw.sessions].reverse();
+    list.innerHTML=sessions.length?sessions.map((s,i)=>`
+      <div class="task">
+        <div class="file-icon">⏱️</div>
+        <div class="task-text">Study session ${sessions.length-i}
+          <div class="muted" style="font-size:11px;margin-top:3px">${new Date(s.date).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</div>
+        </div>
+        <span class="tag">${formatStudy(s.duration)}</span>
+      </div>`).join(''):`<div class="empty">No completed sessions yet. Start the stopwatch when you begin studying.</div>`;
+  }
+  updateStopwatchUI();
+}
+
+function renderAll(){renderTasks();renderSubjects();renderFolders();renderNotes();renderCalendar();renderStopwatch();if(db)renderFiles()}
+initDB();
+</script>
+</body>
+</html>
