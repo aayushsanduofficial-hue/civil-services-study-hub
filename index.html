@@ -54,7 +54,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);
 
 <main class="main">
 <header class="topbar">
-  <div><h1 id="pageTitle">Good morning, Aayush 👋</h1><div class="subtitle">Plan the day. Do the work. Track the progress.</div></div>
+  <div><h1 id="pageTitle">“The secret of getting ahead is getting started.”</h1><div class="subtitle" id="greetingSubtitle">Plan the day. Do the work. Track the progress.</div></div>
   <div class="date" id="todayLabel"></div>
 </header>
 
@@ -216,11 +216,17 @@ function showPage(id){
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
  const names={dashboard:'Dashboard',planner:'Daily Planner',subjects:'Subject Progress',files:'Study Files',folders:'Study Folders',calendar:'Study Calendar',stopwatch:'Study Stopwatch'};
- document.getElementById('pageTitle').textContent=id==='dashboard'?'Good morning, Aayush 👋':names[id];
+ document.getElementById('pageTitle').textContent=id==='dashboard'?'Welcome back, Aayush 👋':names[id];
+ if(id==='dashboard') setTimeGreeting();
  renderAll();
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function setTimeGreeting(){
+  document.getElementById('pageTitle').textContent = '“The secret of getting ahead is getting started.”';
+  document.getElementById('greetingSubtitle').textContent = 'Plan the day. Do the work. Track the progress.';
+}
+setTimeGreeting();
 
 function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
